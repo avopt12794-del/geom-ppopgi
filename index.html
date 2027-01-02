@@ -3,4 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>검 뽑기</title>
-<script src="game (2).js"></script>
+<body style="margin:0;background:#150b06">
+<script>
+/* 올려 둔 geom 파일 가운데 번호가 가장 큰 것을 연다 */
+(async()=>{const n=[...Array(24).keys()].map(i=>100+i),ok=await Promise.all(n.map(v=>fetch(`geom${v}.js`,{method:'HEAD'}).then(r=>r.ok,()=>false))),s=document.createElement('script');s.dataset.l=1;s.src=`geom${Math.max(100,...n.filter((v,i)=>ok[i]))}.js`;document.body.append(s)})();
+</script>
